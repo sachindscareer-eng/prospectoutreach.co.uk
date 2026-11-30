@@ -27,6 +27,7 @@ const robotoCondensed = Roboto_Condensed({
 });
 
 const SITE_URL = "https://prospectoutreach.co.uk";
+const GOOGLE_TAG_ID = "GTM-PBK65ZLM";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -152,6 +153,15 @@ export default function RootLayout({
       lang="en-GB"
       className={cn(roboto.variable, robotoCondensed.variable)}
     >
+      <head>
+        {/* Google tag (GTM-PBK65ZLM) — placed first in <head> on every page */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <script
           type="application/ld+json"
