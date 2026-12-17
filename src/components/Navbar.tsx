@@ -13,7 +13,9 @@ import {
   Code2,
   BookOpen,
   BookA,
+  Calculator,
   Linkedin,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,6 +33,7 @@ const navLinks: NavItem[] = [
     children: [
       { href: "/services", label: "Outreach Services", desc: "ABM, intent data, syndication & appointment setting", icon: Megaphone },
       { href: "/web-solutions", label: "Web Solutions", desc: "Custom websites, web apps & dashboards", icon: Code2 },
+      { href: "/audience", label: "Audience Reach", desc: "Explore our B2B audience by job function", icon: Users },
     ],
   },
   {
@@ -39,6 +42,7 @@ const navLinks: NavItem[] = [
     children: [
       { href: "/blog", label: "Blog", desc: "Guides on demand gen, intent data & outreach", icon: BookOpen },
       { href: "/glossary", label: "Glossary", desc: "B2B marketing terms explained simply", icon: BookA },
+      { href: "/roi-calculator", label: "ROI Calculator", desc: "Estimate the return on better lead generation", icon: Calculator },
       {
         href: "https://www.linkedin.com/newsletters/7449502823119056896/",
         label: "Newsletter",
