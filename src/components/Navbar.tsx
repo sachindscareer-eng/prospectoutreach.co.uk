@@ -13,7 +13,6 @@ import {
   Code2,
   BookOpen,
   BookA,
-  Calculator,
   Linkedin,
   Users,
   type LucideIcon,
@@ -42,7 +41,6 @@ const navLinks: NavItem[] = [
     children: [
       { href: "/blog", label: "Blog", desc: "Guides on demand gen, intent data & outreach", icon: BookOpen },
       { href: "/glossary", label: "Glossary", desc: "B2B marketing terms explained simply", icon: BookA },
-      { href: "/roi-calculator", label: "ROI Calculator", desc: "Estimate the return on better lead generation", icon: Calculator },
       {
         href: "https://www.linkedin.com/newsletters/7449502823119056896/",
         label: "Newsletter",
@@ -52,6 +50,7 @@ const navLinks: NavItem[] = [
       },
     ],
   },
+  { href: "/roi-calculator", label: "ROI Calculator" },
   { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
@@ -119,7 +118,7 @@ export function Navbar() {
               const active = activeHref === link.href;
               const open = openMenu === link.label;
               const itemCls = cn(
-                "relative flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-200",
+                "relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 xl:px-3.5 text-[14px] font-medium transition-colors duration-200",
                 active ? "text-white" : "text-white/60 hover:text-white"
               );
               const pill =
@@ -225,7 +224,7 @@ export function Navbar() {
             <Magnetic strength={0.25}>
               <Button className="group h-11 gap-1.5 px-5 shadow-[0_10px_30px_-10px_rgba(168,85,247,0.8)]" asChild>
                 <Link href="/contact">
-                  Book a Strategy Call
+                  <span>Book a <span className="hidden xl:inline">Strategy </span>Call</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </Button>
