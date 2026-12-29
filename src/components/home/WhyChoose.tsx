@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { Target, ShieldCheck, Workflow, TrendingUp, Phone, Check, X, ArrowRight } from "lucide-react";
+import { Target, ShieldCheck, Workflow, TrendingUp, Phone, Check, ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /** Phone with a verification tick — lucide has no single icon for this. */
@@ -76,160 +77,204 @@ const benefits = [
   },
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+const CYCLE_MS = 4000;
+
 export function WhyChoose() {
   const reduce = useReducedMotion();
-  const EASE = [0.22, 1, 0.36, 1] as const;
+  const [active, setActive] = useState(2); // start on the featured "our difference" point
+  const [paused, setPaused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "-20% 0px" });
+  const cur = benefits[active];
+
+  useEffect(() => {
+    if (paused || reduce || !inView) return;
+    const id = setTimeout(() => setActive((a) => (a + 1) % benefits.length), CYCLE_MS);
+    return () => clearTimeout(id);
+  }, [active, paused, reduce, inView]);
 
   return (
-    <section className="relative overflow-hidden bg-background py-20 sm:py-24">
-      <div className="pointer-events-none absolute left-1/2 top-10 -z-0 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-[#7c5cff]/8 blur-[120px]" />
+    <section className="relative overflow-x-clip bg-background py-20 sm:py-28">
+      <div className="pointer-events-none absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-[#4f7bff]/[0.07] blur-[130px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#e552ff]/[0.07] blur-[130px]" />
 
-      <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        {/* header: copy left, legend right */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "200px" }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="flex flex-col items-center gap-8 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left"
-        >
-          <div className="max-w-2xl">
+      <div ref={ref} className="container relative mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 xl:gap-24">
+          {/* ---------- left: heading + orbit visual ---------- */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "150px" }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="text-center lg:text-left"
+          >
             <span className="text-sm font-semibold uppercase tracking-widest text-primary">Why ProspectOutreach</span>
-            <h2 className="mt-3 font-syne text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 font-syne text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-[2.6rem]">
               Built for{" "}
               <span className="bg-gradient-to-r from-[#8b6fff] to-[#c084fc] bg-clip-text text-transparent">revenue</span>,
-              not activity metrics
+              <br className="hidden sm:block" /> not activity metrics
             </h2>
-            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
               Most outreach agencies report on emails sent. We focus on what your sales team actually needs — qualified
               conversations with the right decision-makers.
             </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-5 rounded-full border border-white/[0.08] bg-white/[0.03] px-5 py-2.5 text-[13px]">
-            <span className="flex items-center gap-2 text-white/50">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/[0.07]">
-                <X className="h-3 w-3" strokeWidth={3} />
-              </span>
-              Typical agency
-            </span>
-            <span className="h-4 w-px bg-white/15" />
-            <span className="flex items-center gap-2 font-semibold text-white">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-[#7c5cff] to-[#e552ff]">
-                <Check className="h-3 w-3" strokeWidth={3} />
-              </span>
-              ProspectOutreach
-            </span>
-          </div>
-        </motion.div>
 
-        {/* comparison board */}
-        <div className="relative mt-12 overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-[#0b0a12]">
-          <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.1]" />
-          {/* highlighted "our" column background (desktop) */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] bg-gradient-to-b from-[#7c5cff]/[0.09] via-[#a855f7]/[0.05] to-[#e552ff]/[0.08] lg:block" />
-          <div className="pointer-events-none absolute inset-y-0 right-[38%] hidden w-px bg-gradient-to-b from-transparent via-[#a855f7]/40 to-transparent lg:block" />
-
-          {/* column labels */}
-          <div className="relative hidden grid-cols-[1.15fr_0.95fr_38%] border-b border-white/[0.07] text-xs font-bold uppercase tracking-[0.16em] lg:grid">
-            <span className="px-7 py-4 text-white/40">What matters</span>
-            <span className="px-7 py-4 text-white/40">Typical outreach agency</span>
-            <span className="flex items-center gap-2 px-7 py-4 text-[#c4b5fd]">
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#8b6fff] to-[#e552ff]" />
-              With ProspectOutreach
-            </span>
-          </div>
-
-          <ul className="relative divide-y divide-white/[0.06]">
-            {benefits.map((b, i) => (
-              <motion.li
-                key={b.title}
-                initial={{ opacity: 0, y: reduce ? 0 : 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "80px" }}
-                transition={{ delay: reduce ? 0 : i * 0.08, duration: 0.5, ease: EASE }}
-                data-spotlight
-                className={`group relative grid gap-5 px-5 py-6 transition-colors duration-300 hover:bg-white/[0.025] sm:px-7 lg:grid-cols-[1.15fr_0.95fr_38%] lg:items-center lg:gap-0 lg:px-0 lg:py-7 ${
-                  b.featured ? "bg-[#7c5cff]/[0.05]" : ""
-                }`}
-              >
-                {/* hover accent bar */}
-                <span
-                  aria-hidden
-                  className={`absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-gradient-to-b ${b.gradient} transition-opacity duration-300 ${
-                    b.featured ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                  }`}
-                />
-
-                {/* benefit */}
-                <div className="flex items-start gap-4 lg:px-7">
-                  <span className="relative flex h-12 w-12 shrink-0 items-center justify-center">
-                    <span aria-hidden className={`absolute inset-0 rounded-2xl ${b.glow} opacity-30 blur-md transition-opacity duration-300 group-hover:opacity-70`} />
+            {/* orbit: five strengths feeding one qualified pipeline */}
+            <div aria-hidden className="relative mx-auto mt-12 aspect-square w-[calc(100%-3.5rem)] max-w-[25rem]">
+              <motion.div
+                className="absolute inset-0 rounded-full border border-dashed border-white/[0.12]"
+                animate={reduce ? undefined : { rotate: 360 }}
+                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+              />
+              <div className="absolute inset-[16%] rounded-full border border-white/[0.06]" />
+              <div className="absolute inset-[32%] rounded-full bg-[#7c5cff]/10 blur-2xl" />
+              {/* centre */}
+              <div className="absolute inset-[31%] flex flex-col items-center justify-center rounded-full border border-white/10 bg-[#100c1f] text-center shadow-[0_0_60px_-10px_rgba(168,85,247,0.6)]">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={active}
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.3 }}
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${cur.gradient} text-white`}
+                  >
+                    <cur.icon className="h-5 w-5" strokeWidth={1.9} />
+                  </motion.span>
+                </AnimatePresence>
+                <span className="mt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">Qualified</span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">pipeline</span>
+              </div>
+              {/* nodes */}
+              {benefits.map((b, i) => {
+                const angle = (i / benefits.length) * Math.PI * 2 - Math.PI / 2;
+                const on = i === active;
+                return (
+                  <div
+                    key={b.title}
+                    className="absolute h-14 w-14 -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: `${50 + 50 * Math.cos(angle)}%`, top: `${50 + 50 * Math.sin(angle)}%` }}
+                  >
+                    {on && !reduce && (
+                      <motion.span
+                        className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${b.gradient}`}
+                        animate={{ scale: [1, 1.6], opacity: [0.5, 0] }}
+                        transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+                      />
+                    )}
                     <span
-                      className={`relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${b.gradient} text-white ring-1 ring-white/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105`}
+                      className={`relative flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500 ${
+                        on
+                          ? `scale-110 bg-gradient-to-br ${b.gradient} text-white shadow-[0_12px_30px_-8px_rgba(168,85,247,0.9)] ring-1 ring-white/30`
+                          : "border border-white/10 bg-[#0e0d14] text-white/45"
+                      }`}
                     >
                       <b.icon className="h-5 w-5" strokeWidth={1.9} />
                     </span>
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-syne text-xs font-bold text-white/30">0{i + 1}</span>
-                      <h3 className="text-[16.5px] font-bold text-white">{b.title}</h3>
-                      {b.featured && (
-                        <span className="whitespace-nowrap rounded-full border border-[#a78bfa]/40 bg-[#7c5cff]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#c4b5fd]">
-                          Our difference
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">{b.description}</p>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {b.tags.map((t) => (
-                        <span key={t} className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[11.5px] font-medium text-white/60">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
                   </div>
-                </div>
+                );
+              })}
+            </div>
+          </motion.div>
 
-                {/* typical */}
-                <div className="flex items-start gap-3 rounded-xl border border-white/[0.05] bg-white/[0.015] p-3.5 lg:mx-7 lg:border-0 lg:bg-transparent lg:p-0">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/40">
-                    <X className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </span>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/30 lg:hidden">Typical agency</span>
-                    <p className="text-[14px] leading-relaxed text-white/45">{b.typical}</p>
-                  </div>
-                </div>
-
-                {/* ours */}
-                <div className="flex items-start gap-3 rounded-xl border border-[#7c5cff]/25 bg-[#7c5cff]/[0.06] p-3.5 lg:mx-7 lg:border-0 lg:bg-transparent lg:p-0">
-                  <span
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${b.gradient} text-white shadow-[0_6px_18px_-6px_rgba(168,85,247,0.9)] transition-transform duration-300 group-hover:scale-110`}
+          {/* ---------- right: expandable list ---------- */}
+          <div onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+            <ul className="space-y-3">
+              {benefits.map((b, i) => {
+                const on = i === active;
+                return (
+                  <motion.li
+                    key={b.title}
+                    initial={{ opacity: 0, x: reduce ? 0 : 24 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "80px" }}
+                    transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.5, ease: EASE }}
                   >
-                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                  </span>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c4b5fd] lg:hidden">ProspectOutreach</span>
-                    <p className="text-[14.5px] font-medium leading-relaxed text-white/90">{b.ours}</p>
-                  </div>
-                </div>
-              </motion.li>
-            ))}
-          </ul>
+                    <div
+                      className={`rounded-[1.25rem] p-px transition-colors duration-500 ${
+                        on ? `bg-gradient-to-r ${b.gradient}` : "bg-white/[0.07] hover:bg-white/[0.14]"
+                      }`}
+                    >
+                      <div className={`relative overflow-hidden rounded-[calc(1.25rem-1px)] ${on ? "bg-[#100c1d]" : "bg-[#0c0b12]"}`}>
+                        {on && <span aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full ${b.glow} opacity-20 blur-3xl`} />}
+                        <button
+                          type="button"
+                          onClick={() => setActive(i)}
+                          onPointerEnter={() => setActive(i)}
+                          aria-expanded={on}
+                          className="relative flex w-full items-center gap-4 px-5 py-4 text-left sm:px-6"
+                        >
+                          <span className={`font-syne text-sm font-bold tabular-nums ${on ? "text-white/70" : "text-white/25"}`}>0{i + 1}</span>
+                          <span
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
+                              on ? `bg-gradient-to-br ${b.gradient} text-white` : "border border-white/10 bg-white/[0.03] text-white/50"
+                            }`}
+                          >
+                            <b.icon className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.9} />
+                          </span>
+                          <span className={`flex-1 text-[16px] font-bold transition-colors ${on ? "text-white" : "text-white/65"}`}>{b.title}</span>
+                          {b.featured && (
+                            <span className="hidden whitespace-nowrap rounded-full border border-[#a78bfa]/40 bg-[#7c5cff]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#c4b5fd] sm:inline">
+                              Our difference
+                            </span>
+                          )}
+                          <ChevronDown className={`h-4 w-4 shrink-0 text-white/40 transition-transform duration-300 ${on ? "rotate-180" : ""}`} />
+                        </button>
+                        <AnimatePresence initial={false}>
+                          {on && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.35, ease: EASE }}
+                              className="relative overflow-hidden"
+                            >
+                              <div className="px-5 pb-5 pl-[4.75rem] sm:px-6 sm:pl-[5.25rem]">
+                                <p className="text-[14.5px] leading-relaxed text-white/70">{b.description}</p>
+                                <div className="mt-4 flex flex-wrap gap-2">
+                                  {b.tags.map((t) => (
+                                    <span
+                                      key={t}
+                                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] font-medium text-white/80"
+                                    >
+                                      <Check className="h-3 w-3 text-[#c4b5fd]" strokeWidth={3} />
+                                      {t}
+                                    </span>
+                                  ))}
+                                </div>
+                                {/* auto-advance progress */}
+                                {!reduce && (
+                                  <div className="mt-5 h-[2px] overflow-hidden rounded-full bg-white/[0.06]">
+                                    <motion.div
+                                      key={`${active}-${paused}`}
+                                      className={`h-full origin-left bg-gradient-to-r ${b.gradient}`}
+                                      initial={{ scaleX: 0 }}
+                                      animate={{ scaleX: paused ? 0 : 1 }}
+                                      transition={{ duration: paused ? 0.2 : CYCLE_MS / 1000, ease: "linear" }}
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  </motion.li>
+                );
+              })}
+            </ul>
 
-          {/* result bar */}
-          <div className="relative flex flex-col items-center justify-between gap-4 border-t border-white/[0.07] bg-gradient-to-r from-[#4f7bff]/[0.08] via-[#a855f7]/[0.08] to-[#e552ff]/[0.1] px-6 py-5 text-center sm:flex-row sm:px-7 sm:text-left">
-            <p className="text-[15px] text-white/75">
-              <span className="font-semibold text-white">The result:</span> fewer, better conversations — with buyers who are
-              ready to talk.
-            </p>
-            <Button className="group h-11 shrink-0 gap-2 px-5" asChild>
-              <Link href="/contact">
-                Book a Strategy Call
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+            <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
+              <Button size="lg" className="group h-12 gap-2 px-6" asChild>
+                <Link href="/contact">
+                  Book a Strategy Call
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+              <p className="text-sm text-muted-foreground">Fewer, better conversations — with buyers ready to talk.</p>
+            </div>
           </div>
         </div>
       </div>
