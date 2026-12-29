@@ -1,6 +1,6 @@
 import { offices } from "@/lib/offices";
 import type { Metadata, Viewport } from "next";
-import { Roboto, Roboto_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -11,19 +11,28 @@ import { NewsletterPopup } from "@/components/NewsletterPopup";
 import { SpotlightTracker } from "@/components/interactive";
 import { cn } from "@/lib/utils";
 
-const roboto = Roboto({
-  subsets: ["latin"],
+// Fonts are self-hosted (src/fonts) so the build never depends on fetching Google Fonts.
+const roboto = localFont({
   variable: "--font-inter",
-  weight: ["300", "400", "500", "700", "900"],
   display: "swap",
+  src: [
+    { path: "../fonts/roboto-300.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/roboto-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/roboto-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/roboto-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/roboto-900.woff2", weight: "900", style: "normal" },
+  ],
 });
 
 // Display font for big headings (still Roboto family for consistency)
-const robotoCondensed = Roboto_Condensed({
-  subsets: ["latin"],
+const robotoCondensed = localFont({
   variable: "--font-syne",
-  weight: ["400", "500", "700"],
   display: "swap",
+  src: [
+    { path: "../fonts/roboto-condensed-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/roboto-condensed-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/roboto-condensed-700.woff2", weight: "700", style: "normal" },
+  ],
 });
 
 const SITE_URL = "https://prospectoutreach.co.uk";
