@@ -64,8 +64,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       <HeroSection />
-      <ServiceStrip />
       <TrustedBy />
+      <ServiceStrip />
       <VideoSection />
       <ServicesOverview />
       <Industries />
