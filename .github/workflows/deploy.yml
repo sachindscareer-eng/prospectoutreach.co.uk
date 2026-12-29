@@ -82,7 +82,10 @@ jobs:
           FTP_HOST: 92.249.46.109
           FTP_USER: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        # retried: Hostinger occasionally drops the FTP session mid-upload; mirror only
+        # re-sends what is missing or changed, so a retry finishes the job
         run: |
+          deploy() {
           lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<'EOF'
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
@@ -93,7 +96,15 @@ jobs:
           set net:max-retries 8
           set net:reconnect-interval-base 5
           set net:reconnect-interval-max 30
+          set cmd:fail-exit yes
           set mirror:parallel-transfer-count 3
           mirror --reverse --verbose --no-perms --exclude-glob .git* ./out/ ./
           bye
           EOF
+          }
+          for i in 1 2 3; do
+            deploy && exit 0
+            echo "Deploy attempt $i failed - retrying in $((i * 30))s"
+            sleep $((i * 30))
+          done
+          exit 1
