@@ -5,6 +5,9 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  Building2,
+  PackageCheck,
+  Sparkles,
   CalendarCheck,
   Check,
   ClipboardCheck,
@@ -22,6 +25,9 @@ import { cn } from "@/lib/utils";
 const offer: {
   icon: LucideIcon;
   title: string;
+  bestFor: string;
+  receive: string;
+  channel: string;
   text: string;
   points: string[];
   href: string;
@@ -31,6 +37,9 @@ const offer: {
   {
     icon: Mail,
     title: "Email marketing",
+    bestFor: "Launching outbound or scaling replies",
+    receive: "Replies and engaged prospects",
+    channel: "Email",
     text: "Targeted, deliverability-first email campaigns that reach real inboxes and start real conversations.",
     points: ["Deliverability-first setup", "Persona-based personalisation", "Replies and engagement tracked"],
     href: "/services",
@@ -40,6 +49,9 @@ const offer: {
   {
     icon: CalendarCheck,
     title: "Appointment setting",
+    bestFor: "Sales teams that need a fuller calendar",
+    receive: "Qualified, booked sales meetings",
+    channel: "Meeting",
     text: "Multi-step outreach and follow-up that turns engaged prospects into qualified sales meetings.",
     points: ["Multi-step follow-up", "Qualified against your criteria", "Booked into your calendar"],
     href: "/services",
@@ -49,6 +61,9 @@ const offer: {
   {
     icon: PhoneCall,
     title: "Tele-verified leads",
+    bestFor: "Campaigns where lead accuracy matters most",
+    receive: "Leads verified on a live call",
+    channel: "Call",
     text: "Our team confirms every lead's details, relevance and interest on a call before it reaches you.",
     points: ["Live call verification", "Relevance and interest confirmed", "Verified before delivery"],
     href: "/services#qualification",
@@ -58,6 +73,9 @@ const offer: {
   {
     icon: Crosshair,
     title: "ABM campaigns",
+    bestFor: "High-value and enterprise target accounts",
+    receive: "Engaged buying committees",
+    channel: "Account",
     text: "Personalised, multi-touch campaigns that engage the whole buying committee at your key accounts.",
     points: ["Target account list built with you", "Buying committee mapped", "Personalised multi-touch outreach"],
     href: "/services#abm",
@@ -67,6 +85,9 @@ const offer: {
   {
     icon: Share2,
     title: "Content syndication",
+    bestFor: "Whitepapers, reports and gated content",
+    receive: "Content-engaged leads (CPL)",
+    channel: "Content",
     text: "Your whitepapers, reports and guides distributed to the right professionals to generate engaged leads.",
     points: ["Filtered by industry, title and size", "Targeted distribution", "CPL-based models"],
     href: "/services#syndication",
@@ -76,6 +97,9 @@ const offer: {
   {
     icon: TrendingUp,
     title: "MQL & SQL generation",
+    bestFor: "Aligning marketing and sales pipelines",
+    receive: "MQLs and sales-ready SQLs",
+    channel: "Pipeline",
     text: "Engagement-based MQLs for marketing and sales-ready SQLs for your reps, with a clear handover.",
     points: ["Engagement-based MQLs", "Sales-ready SQLs", "Agreed handover criteria"],
     href: "/services#qualification",
@@ -85,6 +109,9 @@ const offer: {
   {
     icon: ClipboardCheck,
     title: "BANT-qualified leads",
+    bestFor: "Sales teams that want ready buyers",
+    receive: "Leads that meet BANT criteria",
+    channel: "BANT",
     text: "Every lead checked for budget, authority, need and timeline against your agreed campaign criteria.",
     points: ["Budget and authority confirmed", "Need and timeline checked", "Only qualified leads delivered"],
     href: "/services#qualification",
@@ -209,7 +236,7 @@ export function ServiceStrip() {
             </div>
 
             {/* ---------- detail panel ---------- */}
-            <div id="offer-panel" role="tabpanel" aria-labelledby={`offer-tab-${active}`} className="relative min-h-[24rem] overflow-hidden p-6 sm:p-10">
+            <div id="offer-panel" role="tabpanel" aria-labelledby={`offer-tab-${active}`} className="relative min-h-[24rem] overflow-hidden p-6 sm:p-10 xl:p-12">
               <motion.div
                 aria-hidden
                 className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full blur-[90px]"
@@ -224,7 +251,7 @@ export function ServiceStrip() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reduce ? 0 : -10 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="relative grid items-center gap-10 md:grid-cols-[1fr_17rem] xl:grid-cols-[1fr_20rem] xl:gap-16"
+                  className="relative grid items-center gap-10 md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_1fr] xl:gap-12"
                 >
                   <div>
                     <span className="relative inline-flex h-14 w-14 items-center justify-center">
@@ -244,7 +271,7 @@ export function ServiceStrip() {
                       Service 0{active + 1} / 0{offer.length}
                     </p>
                     <h3 className="mt-2 font-syne text-2xl font-bold text-white sm:text-[1.9rem]">{cur.title}</h3>
-                    <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">{cur.text}</p>
+                    <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{cur.text}</p>
                     <ul className="mt-6 space-y-2.5">
                       {cur.points.map((p, i) => (
                         <motion.li
@@ -261,6 +288,20 @@ export function ServiceStrip() {
                         </motion.li>
                       ))}
                     </ul>
+                    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                      {[
+                        { icon: Sparkles, label: "Best for", value: cur.bestFor },
+                        { icon: PackageCheck, label: "You receive", value: cur.receive },
+                      ].map((f) => (
+                        <div key={f.label} className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5">
+                          <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">
+                            <f.icon className="h-3.5 w-3.5" style={{ color: cur.to }} />
+                            {f.label}
+                          </span>
+                          <p className="mt-1.5 text-[13.5px] font-medium leading-snug text-white/85">{f.value}</p>
+                        </div>
+                      ))}
+                    </div>
                     <Link
                       href={cur.href}
                       className="group mt-8 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_12px_30px_-12px_rgba(168,85,247,0.9)] transition-all hover:gap-3"
@@ -275,22 +316,49 @@ export function ServiceStrip() {
                   <div aria-hidden className="relative hidden md:block">
                     <div className="absolute -inset-3 rotate-3 rounded-3xl border border-white/[0.06] bg-white/[0.02]" />
                     <div className="relative rounded-3xl border border-white/10 bg-[#110f1b]/95 p-5 shadow-2xl backdrop-blur">
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">
+                        <span>Lead journey</span>
+                        <span className="flex items-center gap-1.5 rounded-full bg-white/[0.06] px-2 py-0.5 normal-case tracking-normal text-white/60">
+                          <cur.icon className="h-3 w-3" style={{ color: cur.to }} />
+                          {cur.channel}
+                        </span>
+                      </div>
+                      <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] p-3">
                         <span
-                          className="flex h-10 w-10 items-center justify-center rounded-full text-white"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white"
                           style={{ background: `linear-gradient(135deg, ${cur.from}, ${cur.to})` }}
                         >
                           <UserRound className="h-5 w-5" />
                         </span>
                         <div className="min-w-0">
-                          <div className="h-2.5 w-24 rounded-full bg-white/25" />
-                          <div className="mt-1.5 h-2 w-16 rounded-full bg-white/10" />
+                          <p className="text-[13px] font-semibold text-white">Decision-maker</p>
+                          <p className="flex items-center gap-1 text-[11.5px] text-white/45">
+                            <Building2 className="h-3 w-3" />
+                            ICP-matched account
+                          </p>
                         </div>
-                        <span className="ml-auto rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/50">
-                          Lead
+                        <span className="ml-auto rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                          Verified
                         </span>
                       </div>
-                      <div className="mt-5 space-y-2.5">
+                      {/* stage tracker */}
+                      <div className="mt-4 flex items-center gap-1.5">
+                        {["Identified", "Engaged", "Qualified", "Delivered"].map((st, i) => (
+                          <div key={st} className="flex-1">
+                            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                              <motion.div
+                                className="h-full rounded-full"
+                                style={{ background: `linear-gradient(90deg, ${cur.from}, ${cur.to})` }}
+                                initial={{ width: reduce ? "100%" : "0%" }}
+                                animate={{ width: "100%" }}
+                                transition={{ delay: 0.2 + i * 0.35, duration: 0.35, ease: "easeOut" }}
+                              />
+                            </div>
+                            <p className="mt-1.5 text-center text-[10px] font-medium text-white/40">{st}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-4 space-y-2">
                         {cur.points.map((p, i) => (
                           <motion.div
                             key={p}
