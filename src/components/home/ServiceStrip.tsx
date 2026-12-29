@@ -109,7 +109,7 @@ export function ServiceStrip() {
   }, [active, paused, reduce]);
 
   return (
-    <section aria-labelledby="offer-heading" className="relative overflow-hidden bg-background py-20 sm:py-24">
+    <section aria-labelledby="offer-heading" className="relative overflow-x-clip bg-gradient-to-b from-[#0a0a0f] via-[#09080d] to-[#08060f] py-20 sm:py-24">
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-[#7c5cff]/[0.08] blur-[130px]" />
 
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,10 +137,10 @@ export function ServiceStrip() {
           transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
           onPointerEnter={() => setPaused(true)}
           onPointerLeave={() => setPaused(false)}
-          className="relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-[#0b0a12] shadow-[0_40px_100px_-50px_rgba(124,92,255,0.6)]"
+          className="relative mt-12 overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-[#0b0a12] shadow-[0_30px_80px_-45px_rgba(124,92,255,0.55)]"
         >
           <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.12]" />
-          <div className="relative grid lg:grid-cols-[22rem_1fr]">
+          <div className="relative grid lg:grid-cols-[22rem_1fr] xl:grid-cols-[24rem_1fr]">
             {/* ---------- service list ---------- */}
             <div
               role="tablist"
@@ -224,7 +224,7 @@ export function ServiceStrip() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reduce ? 0 : -10 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="relative grid items-center gap-10 md:grid-cols-[1fr_17rem]"
+                  className="relative grid items-center gap-10 md:grid-cols-[1fr_17rem] xl:grid-cols-[1fr_20rem] xl:gap-16"
                 >
                   <div>
                     <span className="relative inline-flex h-14 w-14 items-center justify-center">
