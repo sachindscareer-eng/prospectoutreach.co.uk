@@ -23,7 +23,6 @@ import {
   Target,
   TrendingUp,
   Zap,
-  Code2,
   Goal,
   ClipboardCheck,
   UserCheck,
@@ -94,20 +93,6 @@ const coreServices = [
       "BANT/Custom Frameworks: Qualifying by Budget and Need.",
     ],
     gradient: "from-[#e552ff] to-[#ff7ab8]",
-  },
-  {
-    id: "web-solutions",
-    icon: Code2,
-    title: "Web & Software Solutions",
-    description:
-      "Custom-built, scalable web applications and software systems designed to solve complex business challenges and drive digital transformation.",
-    points: [
-      "Custom Web Apps: Built for performance.",
-      "UI/UX & Dashboards: Data-driven, interactive design.",
-      "Cloud & Infrastructure: Secure and scalable deployment.",
-    ],
-    gradient: "from-[#34d399] to-[#4f7bff]",
-    link: "/web-solutions",
   },
 ];
 
@@ -666,18 +651,18 @@ export function ServicesContent() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Our core services"
-            sub="Five ways we help B2B teams reach, engage and convert the right buyers."
+            sub="Four ways we help B2B teams reach, engage and convert the right buyers."
           >
             Everything you need to <span className={GRAD}>fill your pipeline</span>
           </SectionHead>
 
-          {/* five equal cards in one row on desktop; points + link pinned to the bottom so rows line up */}
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {/* four equal cards in one row on desktop; points + link pinned to the bottom so rows line up */}
+          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {coreServices.map((s, i) => (
               <motion.div
                 key={s.id}
                 {...rise(i)}
-                className={`h-full ${i === coreServices.length - 1 ? "sm:col-span-2 xl:col-span-1" : ""}`}
+                className="h-full"
               >
                 <TiltCard
                   id={s.id}
@@ -716,10 +701,10 @@ export function ServicesContent() {
                   </ul>
 
                   <Link
-                    href={s.link ?? "/contact"}
+                    href="/contact"
                     className="group/link mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#c084fc] transition-colors hover:text-white"
                   >
-                    {s.link ? "Explore Web Solutions" : "Get started"}
+                    Get started
                     <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
                   </Link>
                 </TiltCard>
@@ -777,7 +762,7 @@ export function ServicesContent() {
                   </Magnetic>
                   <Magnetic>
                     <Button size="lg" variant="outline" className="h-14 px-7 text-base" asChild>
-                      <Link href="/web-solutions">Web solutions</Link>
+                      <Link href="/roi-calculator">Calculate your ROI</Link>
                     </Button>
                   </Magnetic>
                 </div>

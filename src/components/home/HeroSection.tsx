@@ -142,10 +142,10 @@ export function HeroSection() {
               className="mt-7 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
               ProspectOutreach is a B2B demand generation and sales outreach
-              agency. We target the
-              right accounts, engage decision-makers with cold email and
-              LinkedIn outreach, and turn conversations into qualified meetings
-              for your sales team.
+              agency. Through email marketing, ABM campaigns, content
+              syndication and appointment setting, we deliver tele-verified,
+              BANT-qualified MQLs and SQLs that turn into real meetings for your
+              sales team.
             </motion.p>
 
             <motion.div variants={item} className="mt-8 flex flex-col gap-3 sm:flex-row">

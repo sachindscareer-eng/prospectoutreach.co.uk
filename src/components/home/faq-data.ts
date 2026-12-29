@@ -3,7 +3,7 @@ export type FaqItem = { q: string; a: string };
 export const faqs: FaqItem[] = [
   {
     q: "What does ProspectOutreach do?",
-    a: "ProspectOutreach is a B2B demand generation and sales outreach agency. We find your best-fit buyers, reach them with personalised cold email and LinkedIn outreach, qualify the responses, and book qualified sales meetings directly onto your team's calendar.",
+    a: "ProspectOutreach is a B2B demand generation and sales outreach agency. We find your best-fit buyers, engage them through email marketing, ABM campaigns, content syndication and appointment setting, qualify every lead against agreed BANT criteria with human tele-verification, and deliver MQLs, SQLs and booked meetings to your sales team.",
   },
   {
     q: "Which services do you offer?",

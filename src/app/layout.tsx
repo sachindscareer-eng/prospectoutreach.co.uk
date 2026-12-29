@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | ProspectOutreach",
   },
   description:
-    "ProspectOutreach is a B2B demand generation and sales outreach agency. Lead generation, cold email and LinkedIn outreach, and appointment setting that books qualified meetings.",
+    "ProspectOutreach is a B2B demand generation and sales outreach agency. Email marketing, ABM campaigns, content syndication, appointment setting and tele-verified, BANT-qualified MQL and SQL generation.",
   applicationName: "ProspectOutreach",
   authors: [{ name: "ProspectOutreach" }],
   keywords: [
@@ -109,7 +109,7 @@ const orgJsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
       description:
-        "B2B demand generation and sales outreach agency running cold email, LinkedIn outreach and appointment setting.",
+        "B2B demand generation and sales outreach agency delivering email marketing, ABM campaigns, content syndication, appointment setting and tele-verified, BANT-qualified leads.",
       sameAs: [
         "https://www.linkedin.com/company/prospectoutreach/",
         "https://www.instagram.com/prospectoutreach",

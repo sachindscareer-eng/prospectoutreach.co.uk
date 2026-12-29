@@ -13,7 +13,7 @@ const points = [
   {
     icon: Mail,
     title: "Reach best-fit buyers",
-    text: "Cold email & LinkedIn outreach that actually lands.",
+    text: "Email marketing, ABM, content syndication and LinkedIn outreach that lands.",
   },
   {
     icon: CalendarCheck,

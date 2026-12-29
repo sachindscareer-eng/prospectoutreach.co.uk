@@ -10,7 +10,6 @@ import {
   ArrowRight,
   ChevronDown,
   Megaphone,
-  Code2,
   BookOpen,
   BookA,
   Linkedin,
@@ -31,7 +30,6 @@ const navLinks: NavItem[] = [
     label: "Services",
     children: [
       { href: "/services", label: "Outreach Services", desc: "ABM, intent data, syndication & appointment setting", icon: Megaphone },
-      { href: "/web-solutions", label: "Web Solutions", desc: "Custom websites, web apps & dashboards", icon: Code2 },
       { href: "/audience", label: "Audience Reach", desc: "Explore our B2B audience by job function", icon: Users },
     ],
   },

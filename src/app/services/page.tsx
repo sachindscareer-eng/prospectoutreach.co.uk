@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   // the root layout's title template appends " | ProspectOutreach"
   title: "Services",
   description:
-    "B2B demand generation services: account-based marketing, content syndication, intent-based demand generation, lead qualification, appointment setting and web solutions.",
+    "B2B demand generation services: account-based marketing, content syndication, intent-based demand generation, lead qualification, appointment setting, tele-verified and BANT-qualified lead generation.",
   alternates: { canonical: `${SITE_URL}/services` },
 };
 
@@ -21,7 +21,6 @@ const servicesJsonLd = {
     ["syndication", "Global Content Syndication"],
     ["intent", "Intent-Based Demand Generation"],
     ["qualification", "Full-Funnel Lead Qualification"],
-    ["web-solutions", "Web & Software Solutions"],
   ].map(([id, name], i) => ({
     "@type": "ListItem",
     position: i + 1,

@@ -48,7 +48,7 @@ const benefits = [
     icon: Workflow,
     title: "Multi-channel outreach",
     description:
-      "Personalised cold email and LinkedIn sequences run on schedule, with every follow-up handled — so your team wakes up to replies.",
+      "Email marketing, ABM campaigns, content syndication, LinkedIn and calling run in sync, with every follow-up handled — so your team wakes up to replies.",
     tags: ["Email", "LinkedIn", "Follow-ups"],
     gradient: "from-[#a855f7] to-[#e552ff]",
     glow: "bg-[#a855f7]",

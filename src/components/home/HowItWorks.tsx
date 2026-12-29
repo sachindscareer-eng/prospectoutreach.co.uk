@@ -15,21 +15,21 @@ const steps = [
     icon: Send,
     title: "Reach",
     description:
-      "Run personalized cold email and LinkedIn outreach at scale to start real conversations.",
+      "Engage buyers through email marketing, ABM campaigns, content syndication, LinkedIn and calling to start real conversations.",
     gradient: "from-[#7c5cff] to-[#a855f7]",
   },
   {
     icon: CheckSquare,
     title: "Qualify",
     description:
-      "Engage and filter responses to surface sales-ready opportunities.",
+      "Qualify against agreed BANT and campaign criteria, with human tele-verification, to surface sales-ready MQLs and SQLs.",
     gradient: "from-[#a855f7] to-[#e552ff]",
   },
   {
     icon: CalendarDays,
-    title: "Close",
+    title: "Deliver & Connect",
     description:
-      "Book qualified meetings directly into your sales team’s calendar.",
+      "Deliver quality-checked leads and connect your sales team with qualified prospects through booked meetings.",
     gradient: "from-[#e552ff] to-[#ff7ab8]",
   },
 ];
